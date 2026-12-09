@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>City search | Been &amp; Dream</title>
+</head>
+<body>
+    <h1>Results for {{ city_name }}</h1>
+    <p>Your list: {{ status }}</p>
+
+    <ul>
+        {% for place in matches %}
+            <li>{{ place.display_name }}</li>
+        {% else %}
+            <li>No matching city was found.</li>
+        {% endfor %}
+    </ul>
+
+    <p>Location data: © OpenStreetMap contributors</p>
+    <a href="/">Back to homepage</a>
+</body>
+</html>

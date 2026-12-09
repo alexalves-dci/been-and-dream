@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Your cities | Been &amp; Dream</title>
+    <link rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Been &amp; Dream</h1>
+    <div>{{ map_html | safe }}</div>
+  <p>
+    <a href="{{ url_for('show_cities',
+                        visited=request.args.get('visited', ''),
+                        dreams=request.args.get('dreams', ''),
+                        view='map') }}"
+       target="_blank"
+       rel="noopener">
+        Open map in a new tab
+    </a>
+</p>
+
+    <p>Blue pins: visited. Green pins: want to visit.</p>
+
+    {% for problem in problems %}
+        <p>{{ problem }}</p>
+    {% endfor %}
+
+    <h2>Already visited</h2>
+    <ul>
+        {% for city in visited %}
+            <li>
+                <a href="{{ url_for('search', city=city, status='visited') }}">
+                    {{ city }}
+                </a>
+            </li>
+        {% endfor %}
+    </ul>
+    <h2>Want to visit</h2>
+    <ul>
+        {% for city in dreams %}
+            <li>
+                <a href="{{ url_for('search', city=city, status='dream') }}">
+                    {{ city }}
+                </a>
+            </li>
+        {% endfor %}
+    </ul>
+    <p>
+    <a href="{{ url_for('city_data', visited=request.args.get('visited', ''), dreams=request.args.get('dreams', '')) }}">
+        View these cities as JSON
+    </a>
+</p>
+
+    <a href="/">Back to homepage</a>
+</body>
+</html>
