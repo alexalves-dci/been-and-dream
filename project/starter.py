@@ -28,6 +28,7 @@ def clean_city_list(text):
 @app.route("/")
 def home():
     return """
+        <meta name="viewport" content="width=device-width, initial-scale=1">
         <link rel="stylesheet" href="/static/style.css">
 
         <h1>Been &amp; Dream</h1>
